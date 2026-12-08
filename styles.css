@@ -20,7 +20,27 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-     color: rgb(255, 255, 255);
+    color: rgb(255, 255, 255);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+.brand h1 {
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
 nav ul {
@@ -71,6 +91,11 @@ color: rgb(255, 255, 255);
     text-decoration: none;
     color: rgb(255, 255, 255);
     background-color: rgb(32, 32, 94);
+}
+
+.about-button {
+    display: inline-block;
+    margin: 10px auto 0;
 }
 
 footer {
@@ -129,6 +154,14 @@ footer {
 }
 
 @media (max-width: 700px) {
+    nav {
+        gap: 16px;
+    }
+
+    .brand h1 {
+        display: none;
+    }
+
     .about-page {
         padding-inline: 20px;
     }
@@ -177,13 +210,39 @@ footer {
     text-align: left;
 }
 
+.project-media {
+    position: relative;
+    display: block;
+    margin-bottom: 10px;
+    overflow: hidden;
+    background-color: rgb(151, 151, 202);
+}
+
 .project-card img {
     width: 100%;
     height: 220px;
     display: block;
-    margin-bottom: 10px;
     object-fit: cover;
     background-color: rgb(151, 151, 202);
+    transition: transform 180ms ease;
+}
+
+.project-media:hover img,
+.project-media:focus-visible img {
+    transform: scale(1.025);
+}
+
+.media-action {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 10px;
+    border-radius: 3px;
+    background-color: rgba(32, 32, 94, 0.92);
+    color: rgb(255, 255, 255);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .project-card video {
@@ -220,6 +279,34 @@ footer {
     line-height: 1.25;
 }
 
+.case-study {
+    margin-top: 12px;
+}
+
+.case-study summary {
+    width: fit-content;
+    padding: 6px 10px;
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 3px;
+    background-color: rgb(32, 32, 94);
+    color: rgb(255, 255, 255);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+.case-study[open] summary {
+    margin-bottom: 10px;
+}
+
+.case-study p {
+    margin: 5px 0;
+    font-family: Arial, sans-serif;
+    text-transform: none;
+}
+
 @media (max-width: 800px) {
     .projects-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -236,4 +323,5 @@ footer {
     .project-card iframe {
         height: 280px;
     }
+
 }
